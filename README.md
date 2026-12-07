@@ -47,6 +47,16 @@ python3 -m http.server 8080
 
 Then open `http://localhost:8080/index.html`. The chat launcher stays hidden until `CHAT_API_URL` is set (see below).
 
+### Plan-your-day filter checks
+
+With the static server running, you can verify group-size capacity filtering (Playwright; not part of the site build):
+
+```bash
+npm install playwright
+npx playwright install chromium
+node tests/plan-filters.mjs
+```
+
 To try the widget locally against the mock concierge (no AI Gateway key):
 
 ```bash

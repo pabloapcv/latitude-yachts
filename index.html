@@ -696,7 +696,8 @@ footer{border-top:1px solid var(--border-soft);padding:40px 0}
 .hero-panel::before{content:'';position:absolute;inset:-20px;border-radius:40px;background:radial-gradient(ellipse at center,rgba(19,104,99,.08) 0%,rgba(173,123,55,.04) 50%,transparent 70%);z-index:-1;pointer-events:none}
 .hero-panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .hero-panel-header h3{font-size:20px}
-.hero-panel-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);padding:6px 10px;background:rgba(173,123,55,.1);border-radius:999px}
+.hero-panel-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);padding:6px 10px;background:rgba(173,123,55,.1);border-radius:999px;cursor:default}
+.hero-panel-badge.is-empty{color:var(--ink-muted);background:var(--surface-alt);cursor:pointer}
 .plan-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .plan-chip{padding:10px 16px;border:1px solid var(--border);border-radius:999px;font-size:13px;background:var(--surface);color:var(--ink-muted);cursor:pointer;transition:all .15s}
 .plan-chip:hover{border-color:var(--teal);color:var(--teal)}
@@ -704,6 +705,10 @@ footer{border-top:1px solid var(--border-soft);padding:40px 0}
 .plan-section{margin-bottom:20px}
 .plan-section-label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
 .hero-panel-cta{width:100%;justify-content:center}
+.fleet-active-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.fleet-active-filters:empty{display:none}
+.fleet-active-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--teal-tint);color:var(--teal)}
+.fleet-active-chip button{border:0;background:transparent;color:inherit;cursor:pointer;font-size:14px;line-height:1;padding:0}
 
 /* Featured Yachts Strip */
 .featured-strip{padding:40px 0 56px;overflow:hidden}
@@ -943,35 +948,35 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
           <div class="hero-panel">
             <div class="hero-panel-header">
               <h3>Plan your day</h3>
-              <span class="hero-panel-badge">$520 &#8211; $14,950</span>
+              <span class="hero-panel-badge" id="heroPanelBadge" role="status" aria-live="polite">$520 &#8211; $14,950</span>
             </div>
             <div class="plan-section">
               <div class="plan-section-label">Group size</div>
               <div class="plan-chips" id="groupChips">
-                <button type="button" class="plan-chip active" onclick="setPlanChip(this,'group')">2&#8211;6 guests</button>
-                <button type="button" class="plan-chip" onclick="setPlanChip(this,'group')">7&#8211;12 guests</button>
-                <button type="button" class="plan-chip" onclick="setPlanChip(this,'group')">13&#8211;25 guests</button>
-                <button type="button" class="plan-chip" onclick="setPlanChip(this,'group')">25+ guests</button>
+                <button type="button" class="plan-chip active" data-plan="group" data-value="2-6" onclick="togglePlanChip(this)">2&#8211;6 guests</button>
+                <button type="button" class="plan-chip" data-plan="group" data-value="7-12" onclick="togglePlanChip(this)">7&#8211;12 guests</button>
+                <button type="button" class="plan-chip" data-plan="group" data-value="13-25" onclick="togglePlanChip(this)">13&#8211;25 guests</button>
+                <button type="button" class="plan-chip" data-plan="group" data-value="25plus" onclick="togglePlanChip(this)">25+ guests</button>
               </div>
             </div>
             <div class="plan-section">
               <div class="plan-section-label">Boat size</div>
               <div class="plan-chips" id="sizeChips">
-                <button type="button" class="plan-chip" onclick="setPlanChipLink(this,'21-40')">21&#8211;40 ft</button>
-                <button type="button" class="plan-chip active" onclick="setPlanChipLink(this,'41-70')">41&#8211;70 ft</button>
-                <button type="button" class="plan-chip" onclick="setPlanChipLink(this,'71-124')">71&#8211;124 ft</button>
+                <button type="button" class="plan-chip" data-plan="length" data-value="21-40" onclick="togglePlanChip(this)">21&#8211;40 ft</button>
+                <button type="button" class="plan-chip active" data-plan="length" data-value="41-70" onclick="togglePlanChip(this)">41&#8211;70 ft</button>
+                <button type="button" class="plan-chip" data-plan="length" data-value="71-124" onclick="togglePlanChip(this)">71&#8211;124 ft</button>
               </div>
             </div>
             <div class="plan-section">
               <div class="plan-section-label">Occasion</div>
               <div class="plan-chips" id="occasionChips">
-                <button type="button" class="plan-chip" onclick="setPlanChip(this,'occasion')">Birthday</button>
-                <button type="button" class="plan-chip" onclick="setPlanChip(this,'occasion')">Bachelorette</button>
-                <button type="button" class="plan-chip" onclick="setPlanChip(this,'occasion')">Corporate</button>
-                <button type="button" class="plan-chip" onclick="setPlanChip(this,'occasion')">Day trip</button>
+                <button type="button" class="plan-chip" data-plan="occasion" data-value="Birthday" onclick="togglePlanChip(this)">Birthday</button>
+                <button type="button" class="plan-chip" data-plan="occasion" data-value="Bachelorette" onclick="togglePlanChip(this)">Bachelorette</button>
+                <button type="button" class="plan-chip" data-plan="occasion" data-value="Corporate" onclick="togglePlanChip(this)">Corporate</button>
+                <button type="button" class="plan-chip" data-plan="occasion" data-value="Day trip" onclick="togglePlanChip(this)">Day trip</button>
               </div>
             </div>
-            <a href="#fleet" class="btn btn-primary hero-panel-cta" id="heroPanelCta">Find matching yachts <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a href="#fleet?group=2-6&amp;length=41-70" class="btn btn-primary hero-panel-cta" id="heroPanelCta">Find matching yachts <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </div>
       </div>
@@ -1236,6 +1241,16 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
         </select>
       </div>
       <div class="filter-section">
+        <h4>Group size</h4>
+        <div class="filter-pills" id="filterGuests">
+          <button class="filter-pill active" data-group="all" onclick="setGuestGroup('all')">Any size</button>
+          <button class="filter-pill" data-group="2-6" onclick="setGuestGroup('2-6')">2&#8211;6 guests</button>
+          <button class="filter-pill" data-group="7-12" onclick="setGuestGroup('7-12')">7&#8211;12 guests</button>
+          <button class="filter-pill" data-group="13-25" onclick="setGuestGroup('13-25')">13&#8211;25 guests</button>
+          <button class="filter-pill" data-group="25plus" onclick="setGuestGroup('25plus')">25+ guests</button>
+        </div>
+      </div>
+      <div class="filter-section">
         <h4>Vessel length</h4>
         <div class="filter-pills" id="filterLength">
           <button class="filter-pill active" data-length="all" onclick="setLength('all')">All lengths</button>
@@ -1287,6 +1302,7 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
         Filters
       </button>
+      <div id="fleetActiveFilters" class="fleet-active-filters" aria-live="polite"></div>
       <div id="fleetGrid" class="yacht-grid"></div>
       <div class="fleet-callout">
         <h4>A clearer quote, before you commit.</h4>
@@ -1693,9 +1709,16 @@ let currentBookingData = {};
 let galleryPhotos = [];
 let galleryIndex = 0;
 
+const GROUP_BOUNDS = { '2-6': 2, '7-12': 7, '13-25': 13, '25plus': 25 };
+const GROUP_LABELS = { '2-6': '2–6 guests', '7-12': '7–12 guests', '13-25': '13–25 guests', '25plus': '25+ guests' };
+const LENGTH_LABELS = { '21-40': '21–40 ft', '41-70': '41–70 ft', '71-124': '71–124 ft' };
+
 const filters = {
   area: 'all',
   length: 'all',
+  group: null,
+  guestsMin: null,
+  occasion: null,
   duration: 'all',
   jetski: false,
   jacuzzi: false,
@@ -1782,7 +1805,13 @@ function renderFleet() {
   paintFleet();
 }
 
+function matchesCapacity(y, guestsMin) {
+  if (guestsMin == null) return true;
+  return y.capacity != null && Number(y.capacity) >= guestsMin;
+}
+
 function matchesFilters(y) {
+  if (!matchesCapacity(y, filters.guestsMin)) return false;
   if (filters.area !== 'all' && y.area !== filters.area) return false;
   if (filters.length !== 'all') {
     const [min, max] = filters.length.split('-').map(Number);
@@ -1804,11 +1833,20 @@ function sortYachts(a, b) {
   if (sort === 'price-desc') return minPrice(b)[1] - minPrice(a)[1];
   if (sort === 'size-asc') return a.size - b.size;
   if (sort === 'size-desc') return b.size - a.size;
+  // Featured / default: when a group size is set, prefer smallest adequate boat then price
+  if (filters.guestsMin != null) {
+    const cap = (Number(a.capacity) || 999) - (Number(b.capacity) || 999);
+    if (cap) return cap;
+    const size = a.size - b.size;
+    if (size) return size;
+    return minPrice(a)[1] - minPrice(b)[1];
+  }
   return (b.photo ? 1 : 0) - (a.photo ? 1 : 0);
 }
 
 function paintFleet() {
   const grid = document.getElementById('fleetGrid');
+  paintActiveFilters();
   const slice = FILTERED.slice(0, VISIBLE);
   if (slice.length === 0) {
     grid.innerHTML = '<div class="fleet-empty"><h3>No vessels match these filters</h3><p>Try adjusting your search criteria or ask your concierge for recommendations.</p><button class="btn btn-secondary" onclick="resetFilters()">Clear filters</button></div>';
@@ -1817,6 +1855,37 @@ function paintFleet() {
   }
   grid.innerHTML = slice.map(yachtCardHTML).join('');
   document.getElementById('fleetLoadmore').style.display = FILTERED.length > VISIBLE ? 'flex' : 'none';
+}
+
+function paintActiveFilters() {
+  const el = document.getElementById('fleetActiveFilters');
+  if (!el) return;
+  const chips = [];
+  if (filters.group) {
+    chips.push({ key: 'group', label: GROUP_LABELS[filters.group] || filters.group });
+  }
+  if (filters.length !== 'all') {
+    chips.push({ key: 'length', label: LENGTH_LABELS[filters.length] || filters.length });
+  }
+  if (filters.occasion) {
+    chips.push({ key: 'occasion', label: filters.occasion });
+  }
+  if (!chips.length) {
+    el.innerHTML = '';
+    return;
+  }
+  el.innerHTML = chips.map(c => `<span class="fleet-active-chip" data-filter="${c.key}">${esc(c.label)} <button type="button" aria-label="Clear ${esc(c.label)}" onclick="clearActiveFilter('${c.key}')">×</button></span>`).join('') +
+    `<button type="button" class="filter-reset" onclick="resetFilters()">Clear all</button>`;
+}
+
+function clearActiveFilter(key) {
+  if (key === 'group') setGuestGroup('all', { syncUrl: true });
+  else if (key === 'length') setLength('all', { syncUrl: true });
+  else if (key === 'occasion') {
+    filters.occasion = null;
+    syncFleetFilterUrl();
+    renderFleet();
+  }
 }
 
 function artHTML(y, big){
@@ -1963,21 +2032,33 @@ function handleSearch(val) {
   renderFleet();
 }
 
-function setLength(val) {
-  filters.length = val;
+function setLength(val, opts = {}) {
+  filters.length = val || 'all';
   document.querySelectorAll('#filterLength .filter-pill').forEach(p => {
-    p.classList.toggle('active', p.dataset.length === val);
+    p.classList.toggle('active', p.dataset.length === filters.length);
   });
+  if (opts.syncUrl !== false) syncFleetFilterUrl();
+  renderFleet();
+}
+
+function setGuestGroup(val, opts = {}) {
+  if (!val || val === 'all') {
+    filters.group = null;
+    filters.guestsMin = null;
+  } else {
+    filters.group = val;
+    filters.guestsMin = GROUP_BOUNDS[val] ?? null;
+  }
+  document.querySelectorAll('#filterGuests .filter-pill').forEach(p => {
+    const active = filters.group ? p.dataset.group === filters.group : p.dataset.group === 'all';
+    p.classList.toggle('active', active);
+  });
+  if (opts.syncUrl !== false) syncFleetFilterUrl();
   renderFleet();
 }
 
 function setLengthFilter(val) {
-  filters.length = val;
-  setTimeout(() => {
-    document.querySelectorAll('#filterLength .filter-pill').forEach(p => {
-      p.classList.toggle('active', p.dataset.length === val);
-    });
-  }, 100);
+  setLength(val, { syncUrl: false });
 }
 
 function setDuration(val) {
@@ -1997,12 +2078,16 @@ function toggleAmenity(key) {
 function applyFilters() {
   filters.area = document.getElementById('filterArea').value;
   filters.sort = document.getElementById('fleetSort').value;
+  syncFleetFilterUrl();
   renderFleet();
 }
 
 function resetFilters() {
   filters.area = 'all';
   filters.length = 'all';
+  filters.group = null;
+  filters.guestsMin = null;
+  filters.occasion = null;
   filters.duration = 'all';
   filters.jetski = false;
   filters.jacuzzi = false;
@@ -2013,8 +2098,69 @@ function resetFilters() {
   document.getElementById('fleetSearch').value = '';
   document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
   document.querySelector('#filterLength .filter-pill[data-length="all"]').classList.add('active');
+  document.querySelector('#filterGuests .filter-pill[data-group="all"]').classList.add('active');
   document.querySelector('#filterDuration .filter-pill[data-dur="all"]').classList.add('active');
+  syncFleetFilterUrl(true);
   renderFleet();
+}
+
+function buildFleetHash(params = {}) {
+  const qs = new URLSearchParams();
+  const group = params.group !== undefined ? params.group : filters.group;
+  const length = params.length !== undefined ? params.length : filters.length;
+  const occasion = params.occasion !== undefined ? params.occasion : filters.occasion;
+  if (group) qs.set('group', group);
+  if (length && length !== 'all') qs.set('length', length);
+  if (occasion) qs.set('occasion', occasion);
+  const q = qs.toString();
+  return q ? `#fleet?${q}` : '#fleet';
+}
+
+function syncFleetFilterUrl(forceClear) {
+  if (!location.hash.startsWith('#fleet') && !forceClear) return;
+  const next = buildFleetHash(forceClear ? { group: null, length: 'all', occasion: null } : {});
+  if (location.hash !== next) {
+    history.replaceState(null, '', next);
+  }
+}
+
+function normalizeGroupKey(raw) {
+  if (!raw) return null;
+  let group = String(raw).trim();
+  if (group === '25+' || group === '25plus' || group === '25') group = '25plus';
+  if (GROUP_BOUNDS[group] != null) return group;
+  const n = Number(group);
+  if (!Number.isNaN(n) && n > 0) {
+    return Object.keys(GROUP_BOUNDS).find(k => GROUP_BOUNDS[k] === n) || null;
+  }
+  return null;
+}
+
+function applyFleetParams(params) {
+  const rawGroup = params.get('group') || params.get('guests');
+  const groupKey = normalizeGroupKey(rawGroup);
+  let guestsMin = groupKey ? GROUP_BOUNDS[groupKey] : null;
+  if (guestsMin == null && rawGroup != null && rawGroup !== '') {
+    const n = Number(String(rawGroup).replace(/plus$/i, '').replace('+', ''));
+    if (!Number.isNaN(n) && n > 0) guestsMin = n;
+  }
+  filters.group = groupKey;
+  filters.guestsMin = guestsMin;
+  filters.length = params.get('length') || 'all';
+  filters.occasion = params.get('occasion') || null;
+  if (filters.occasion) {
+    currentBookingData.notes = currentBookingData.notes || filters.occasion;
+    if (!currentBookingData.guests && guestsMin) currentBookingData.guests = guestsMin;
+  } else if (guestsMin && !currentBookingData.guests) {
+    currentBookingData.guests = guestsMin;
+  }
+  document.querySelectorAll('#filterLength .filter-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.length === filters.length);
+  });
+  document.querySelectorAll('#filterGuests .filter-pill').forEach(p => {
+    const active = filters.group ? p.dataset.group === filters.group : p.dataset.group === 'all';
+    p.classList.toggle('active', active);
+  });
 }
 
 function openMobileFilters() {
@@ -2109,14 +2255,21 @@ function closeAllPanels() {
 const ROUTES = ['home', 'fleet', 'vessel', 'booking', 'faq', 'about', 'how', 'contact', 'terms', 'privacy'];
 
 function parseHash() {
-  const h = (location.hash || '').replace(/^#/, '');
-  if (h.startsWith('vessel/')) return { route: 'vessel', id: decodeURIComponent(h.slice(7)) };
-  if (h.startsWith('booking')) return { route: 'booking', id: h.includes('/') ? decodeURIComponent(h.split('/')[1]) : null };
-  return { route: ROUTES.includes(h) ? h : 'home', id: null };
+  const raw = (location.hash || '').replace(/^#/, '');
+  const qIndex = raw.indexOf('?');
+  const path = qIndex >= 0 ? raw.slice(0, qIndex) : raw;
+  const params = new URLSearchParams(qIndex >= 0 ? raw.slice(qIndex + 1) : '');
+  if (path.startsWith('vessel/')) return { route: 'vessel', id: decodeURIComponent(path.slice(7)), params };
+  if (path.startsWith('booking')) {
+    const slash = path.indexOf('/');
+    return { route: 'booking', id: slash >= 0 ? decodeURIComponent(path.slice(slash + 1)) : null, params };
+  }
+  const route = ROUTES.includes(path) ? path : (path ? 'home' : 'home');
+  return { route: path === '' ? 'home' : route, id: null, params };
 }
 
 function renderRoute() {
-  const { route, id } = parseHash();
+  const { route, id, params } = parseHash();
   ROUTES.forEach(r => {
     const el = document.getElementById('page-' + r);
     if (el) el.classList.toggle('active', r === route);
@@ -2126,7 +2279,10 @@ function renderRoute() {
   });
   if (route === 'vessel') renderVesselPage(id);
   else if (route === 'booking') renderBookingPage(id);
-  else if (route === 'fleet') renderFleet();
+  else if (route === 'fleet') {
+    applyFleetParams(params);
+    renderFleet();
+  }
   window.scrollTo(0, 0);
 }
 
@@ -2724,20 +2880,116 @@ function scrollFeatured(dir) {
   container.scrollBy({ left: dir * scrollAmount, behavior: 'smooth' });
 }
 
-// Plan your day panel
-let planState = { size: '41-70' };
+// Plan your day panel — chips toggle; group filters by listed capacity lower bound
+let planState = { group: '2-6', length: '41-70', occasion: null };
 
-function setPlanChip(btn, type) {
-  const parent = btn.parentElement;
-  parent.querySelectorAll('.plan-chip').forEach(c => c.classList.remove('active'));
-  btn.classList.add('active');
+function planGuestsMin() {
+  return planState.group ? (GROUP_BOUNDS[planState.group] ?? null) : null;
 }
 
-function setPlanChipLink(btn, size) {
-  setPlanChip(btn, 'size');
-  planState.size = size;
+function matchPlanYachts() {
+  const guestsMin = planGuestsMin();
+  return ALL.filter(y => {
+    if (!matchesCapacity(y, guestsMin)) return false;
+    if (planState.length) {
+      const [min, max] = planState.length.split('-').map(Number);
+      if (y.size < min || y.size > max) return false;
+    }
+    return true;
+  });
+}
+
+function updatePlanPriceBadge() {
+  const badge = document.getElementById('heroPanelBadge');
+  if (!badge) return;
+  if (!ALL.length) return;
+  const matches = matchPlanYachts();
+  badge.classList.toggle('is-empty', matches.length === 0);
+  badge.onclick = null;
+  if (!matches.length) {
+    badge.textContent = 'No matches — clear filters';
+    badge.title = 'Click to clear Plan your day filters';
+    badge.onclick = () => clearPlanFilters();
+    return;
+  }
+  badge.title = '';
+  const prices = matches.map(y => minPrice(y)[1]).filter(n => n > 0);
+  const min = Math.min(...prices);
+  const max = Math.max(...prices);
+  badge.textContent = `$${min.toLocaleString()} – $${max.toLocaleString()}`;
+}
+
+function syncPlanCta() {
   const cta = document.getElementById('heroPanelCta');
-  if (cta) cta.onclick = function(e) { e.preventDefault(); setLengthFilter(size); location.hash = '#fleet'; };
+  if (!cta) return;
+  const hash = buildFleetHash({
+    group: planState.group,
+    length: planState.length || 'all',
+    occasion: planState.occasion
+  });
+  cta.setAttribute('href', hash);
+  cta.onclick = function(e) {
+    e.preventDefault();
+    if (planState.occasion) {
+      currentBookingData.notes = planState.occasion;
+      if (!currentBookingData.guests && planGuestsMin()) currentBookingData.guests = planGuestsMin();
+    } else if (planGuestsMin() && !currentBookingData.guests) {
+      currentBookingData.guests = planGuestsMin();
+    }
+    const next = hash || '#fleet';
+    if (location.hash === next) {
+      applyFleetParams(new URLSearchParams(next.includes('?') ? next.split('?')[1] : ''));
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-fleet').classList.add('active');
+      renderFleet();
+      window.scrollTo(0, 0);
+    } else {
+      location.hash = next;
+    }
+  };
+}
+
+function syncPlanChipUI() {
+  document.querySelectorAll('#groupChips .plan-chip').forEach(c => {
+    c.classList.toggle('active', planState.group === c.dataset.value);
+  });
+  document.querySelectorAll('#sizeChips .plan-chip').forEach(c => {
+    c.classList.toggle('active', planState.length === c.dataset.value);
+  });
+  document.querySelectorAll('#occasionChips .plan-chip').forEach(c => {
+    c.classList.toggle('active', planState.occasion === c.dataset.value);
+  });
+}
+
+function togglePlanChip(btn) {
+  const type = btn.dataset.plan;
+  const value = btn.dataset.value;
+  const wasActive = btn.classList.contains('active');
+  if (type === 'group') planState.group = wasActive ? null : value;
+  else if (type === 'length') planState.length = wasActive ? null : value;
+  else if (type === 'occasion') planState.occasion = wasActive ? null : value;
+  syncPlanChipUI();
+  updatePlanPriceBadge();
+  syncPlanCta();
+}
+
+function clearPlanFilters() {
+  planState = { group: null, length: null, occasion: null };
+  syncPlanChipUI();
+  updatePlanPriceBadge();
+  syncPlanCta();
+}
+
+// Back-compat aliases used by older inline handlers if any remain
+function setPlanChip(btn, type) {
+  if (btn && btn.dataset && btn.dataset.plan) togglePlanChip(btn);
+}
+function setPlanChipLink(btn, size) {
+  if (btn) {
+    btn.dataset.plan = 'length';
+    btn.dataset.value = size;
+    togglePlanChip(btn);
+  }
 }
 
 // FAQ Accordion
@@ -2796,7 +3048,9 @@ fetch('data.json').then(r => r.json()).then(data => {
   buildAreaOptions();
   renderHomeFeatured();
   renderFeaturedStrip();
-  renderFleet();
+  syncPlanChipUI();
+  updatePlanPriceBadge();
+  syncPlanCta();
   renderRoute();
   renderSavedPanel();
   renderRequestsPanel();

@@ -28,6 +28,14 @@ describe('fleet', () => {
     assert.ok(found.every((y) => y.jacuzzi));
   });
 
+  it('filters by minimum guest capacity and excludes undersized boats', () => {
+    const found = searchYachts({ guests: 25, limit: 8 });
+    assert.ok(found.length >= 1);
+    assert.ok(found.every((y) => y.capacity != null && y.capacity >= 25));
+    const small = searchYachts({ guests: 7, maxSize: 30, limit: 8 });
+    assert.ok(small.every((y) => y.capacity != null && y.capacity >= 7));
+  });
+
   it('summarizes the fleet without inventing counts', () => {
     const summary = fleetSummary();
     assert.match(summary, /273 listed vessels/);
