@@ -84,7 +84,8 @@ export function searchYachts(params: YachtSearch = {}): Yacht[] {
     if (price == null) return false;
     if (params.minPrice != null && price < params.minPrice) return false;
     if (params.maxPrice != null && price > params.maxPrice) return false;
-    if (params.guests != null && yacht.capacity != null && yacht.capacity < params.guests) return false;
+    // Same rule as the site: capacity must be >= requested guests; missing capacity excludes the boat
+    if (params.guests != null && (yacht.capacity == null || yacht.capacity < params.guests)) return false;
     if (params.jacuzzi && !yacht.jacuzzi) return false;
     if (params.jetski && !yacht.jetski) return false;
     if (query) {
