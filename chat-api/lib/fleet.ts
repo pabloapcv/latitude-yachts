@@ -100,6 +100,7 @@ export function searchYachts(params: YachtSearch = {}): Yacht[] {
 }
 
 export function formatYacht(yacht: Yacht): Record<string, unknown> {
+  const hasPrices = yacht.prices && Object.keys(yacht.prices).length > 0;
   return {
     id: yacht.id,
     name: yacht.name,
@@ -113,7 +114,7 @@ export function formatYacht(yacht: Yacht): Record<string, unknown> {
       jacuzzi: yacht.jacuzzi,
       jet_ski: yacht.jetski,
     },
-    listed_weekend_rates_usd: yacht.prices,
+    listed_weekend_rates_usd: hasPrices ? yacht.prices : 'Price on request',
     listing_path: `#vessel/${yacht.id}`,
   };
 }
@@ -122,21 +123,25 @@ export function fleetSummary(): string {
   const fleet = loadFleet();
   const sizes = fleet.map((y) => y.size);
   const prices = fleet.map((y) => y.prices['4h']).filter((n): n is number => typeof n === 'number');
+  const priceOnRequestCount = fleet.filter((y) => !y.prices || Object.keys(y.prices).length === 0).length;
   const byArea = new Map<string, number>();
-  const bySize = { '21-40ft': 0, '41-70ft': 0, '71-124ft': 0 };
+  const bySize = { '21-40ft': 0, '41-70ft': 0, '71ft+': 0 };
   for (const yacht of fleet) {
     byArea.set(yacht.area, (byArea.get(yacht.area) || 0) + 1);
     if (yacht.size <= 40) bySize['21-40ft']++;
     else if (yacht.size <= 70) bySize['41-70ft']++;
-    else bySize['71-124ft']++;
+    else bySize['71ft+']++;
   }
   const areaLines = [...byArea.entries()].sort((a, b) => b[1] - a[1]).map(([area, n]) => `${area}: ${n}`).join('; ');
+  const priceNote = priceOnRequestCount > 0 
+    ? ` ${priceOnRequestCount} vessels are event yachts with custom pricing on request.` 
+    : '';
   return [
     `${fleet.length} listed vessels, ${Math.min(...sizes)}–${Math.max(...sizes)} ft.`,
-    `Listed 4-hour weekend rates range from $${Math.min(...prices).toLocaleString()} to $${Math.max(...prices).toLocaleString()} USD.`,
-    `Size mix: ${bySize['21-40ft']} day boats 21–40 ft, ${bySize['41-70ft']} yachts 41–70 ft, ${bySize['71-124ft']} larger yachts 71–124 ft.`,
+    prices.length > 0 ? `Listed 4-hour weekend rates range from $${Math.min(...prices).toLocaleString()} to $${Math.max(...prices).toLocaleString()} USD.${priceNote}` : '',
+    `Size mix: ${bySize['21-40ft']} day boats 21–40 ft, ${bySize['41-70ft']} yachts 41–70 ft, ${bySize['71ft+']} larger yachts 71 ft+.`,
     `${fleet.filter((y) => y.jacuzzi).length} listings mention a jacuzzi; ${fleet.filter((y) => y.jetski).length} mention a jet ski.`,
     `Boarding areas: ${areaLines}.`,
     'Guest counts on listings are editorial estimates, not USCG certificates.',
-  ].join(' ');
+  ].filter(Boolean).join(' ');
 }

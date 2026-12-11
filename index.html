@@ -24,14 +24,14 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Latitude25 &#8212; South Florida Yacht Charters</title>
-<meta name="description" content="Browse 273 South Florida charter yachts from Miami to Fort Lauderdale. Free concierge matching, written quotes, captained charters from $520.">
+<meta name="description" content="Browse 275 South Florida charter yachts from Miami to Fort Lauderdale. Free concierge matching, written quotes, captained charters from $520.">
 <meta name="google-site-verification" content="LumPrMSchVUjaVzL2BK-esaCrtOC-CiECALNivqIIDY" />
 <link rel="canonical" href="https://latitude25.us/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:site_name" content="Latitude25">
 <meta property="og:url" content="https://latitude25.us/">
 <meta property="og:title" content="Latitude25 &#8212; South Florida Yacht Charters">
-<meta property="og:description" content="273 vessels across Miami and Fort Lauderdale, curated and booked through one concierge team.">
+<meta property="og:description" content="275 vessels across Miami and Fort Lauderdale, curated and booked through one concierge team.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://latitude25.us/photos/84e6128c08-1.jpg">
 <meta name="theme-color" content="#0E1A22">
@@ -933,7 +933,7 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
       <div class="hero-aurora-text">
         <div class="eyebrow">SOUTH FLORIDA &#183; PRIVATE YACHT CHARTERS</div>
         <h1 class="display-lg">Your day at sea.<br>Beautifully<br><em>taken care of.</em></h1>
-        <p class="body-lg"><span data-fleet-count>273</span> vessels. One dedicated concierge. From Miami to Fort Lauderdale, find your yacht and leave the details to us.</p>
+        <p class="body-lg"><span data-fleet-count>275</span> vessels. One dedicated concierge. From Miami to Fort Lauderdale, find your yacht and leave the details to us.</p>
         <div class="hero-aurora-ctas">
           <a href="#fleet" class="btn btn-primary">Explore the fleet <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           <a href="#booking" class="btn btn-secondary">Request a charter</a>
@@ -964,7 +964,7 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
               <div class="plan-chips" id="sizeChips">
                 <button type="button" class="plan-chip" data-plan="length" data-value="21-40" onclick="togglePlanChip(this)">21&#8211;40 ft</button>
                 <button type="button" class="plan-chip active" data-plan="length" data-value="41-70" onclick="togglePlanChip(this)">41&#8211;70 ft</button>
-                <button type="button" class="plan-chip" data-plan="length" data-value="71-124" onclick="togglePlanChip(this)">71&#8211;124 ft</button>
+                <button type="button" class="plan-chip" data-plan="length" data-value="71plus" onclick="togglePlanChip(this)">71 ft+</button>
               </div>
             </div>
             <div class="plan-section">
@@ -1127,10 +1127,10 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
             <p>More room to gather</p>
           </div>
         </a>
-        <a href="#fleet" class="size-card" onclick="setLengthFilter('71-124')">
+        <a href="#fleet" class="size-card" onclick="setLengthFilter('71plus')">
           <img src="photos/5a77543bdb-1.jpg" alt="86-foot Azimut superyacht" loading="lazy">
           <div class="size-card-content">
-            <h3>71&#8211;124 ft</h3>
+            <h3>71 ft+</h3>
             <span class="size-card-link">Explore <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
             <p>A grander day on the water</p>
           </div>
@@ -1222,7 +1222,7 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
   <div class="wrap fleet-header">
     <div class="eyebrow">THE SOUTH FLORIDA FLEET</div>
     <h2 class="display-md">Find your day on the water.</h2>
-    <p class="body-md"><span id="fleetCount" data-fleet-count>273</span> listed vessels. Availability and exact capacity confirmed by your concierge.</p>
+    <p class="body-md"><span id="fleetCount" data-fleet-count>275</span> listed vessels. Availability and exact capacity confirmed by your concierge.</p>
     <div class="fleet-search">
       <label class="visually-hidden" for="fleetSearch">Search the fleet</label>
       <input type="text" id="fleetSearch" placeholder="Yacht name, brand or area" oninput="handleSearch(this.value)">
@@ -1256,7 +1256,7 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
           <button class="filter-pill active" data-length="all" onclick="setLength('all')">All lengths</button>
           <button class="filter-pill" data-length="21-40" onclick="setLength('21-40')">21&#8211;40 ft</button>
           <button class="filter-pill" data-length="41-70" onclick="setLength('41-70')">41&#8211;70 ft</button>
-          <button class="filter-pill" data-length="71-124" onclick="setLength('71-124')">71&#8211;124 ft</button>
+          <button class="filter-pill" data-length="71plus" onclick="setLength('71plus')">71 ft+</button>
         </div>
       </div>
       <div class="filter-section">
@@ -1712,7 +1712,7 @@ let galleryIndex = 0;
 
 const GROUP_BOUNDS = { '2-6': 2, '7-12': 7, '13-25': 13, '25plus': 25 };
 const GROUP_LABELS = { '2-6': '2–6 guests', '7-12': '7–12 guests', '13-25': '13–25 guests', '25plus': '25+ guests' };
-const LENGTH_LABELS = { '21-40': '21–40 ft', '41-70': '41–70 ft', '71-124': '71–124 ft' };
+const LENGTH_LABELS = { '21-40': '21–40 ft', '41-70': '41–70 ft', '71plus': '71 ft+' };
 
 const filters = {
   area: 'all',
@@ -1783,7 +1783,7 @@ function yachtCardHTML(y) {
       </div>
       <div class="yacht-card-meta">${esc(y.area)} &#183; ${y.year || ''}</div>
       <div class="yacht-card-footer">
-        <div class="yacht-card-price">$${price.toLocaleString()} <span>/ ${DUR_LABELS[dur]}</span></div>
+        <div class="yacht-card-price">${formatPrice(dur, price)}</div>
         <span class="yacht-card-link">View yacht <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
       </div>
     </a>
@@ -1792,8 +1792,13 @@ function yachtCardHTML(y) {
 
 function minPrice(y) {
   const entries = Object.entries(y.prices || {});
-  if (!entries.length) return ['4h', 0];
+  if (!entries.length) return [null, null];
   return entries.reduce((m, e) => e[1] < m[1] ? e : m, entries[0]);
+}
+
+function formatPrice(dur, price) {
+  if (price == null || dur == null) return 'Price on request';
+  return `$${price.toLocaleString()} <span>/ ${DUR_LABELS[dur]}</span>`;
 }
 
 function esc(s) {
@@ -1815,10 +1820,14 @@ function matchesFilters(y) {
   if (!matchesCapacity(y, filters.guestsMin)) return false;
   if (filters.area !== 'all' && y.area !== filters.area) return false;
   if (filters.length !== 'all') {
-    const [min, max] = filters.length.split('-').map(Number);
-    if (y.size < min || y.size > max) return false;
+    if (filters.length === '71plus') {
+      if (y.size < 71) return false;
+    } else {
+      const [min, max] = filters.length.split('-').map(Number);
+      if (y.size < min || y.size > max) return false;
+    }
   }
-  if (filters.duration !== 'all' && !(filters.duration in y.prices)) return false;
+  if (filters.duration !== 'all' && y.prices && Object.keys(y.prices).length && !(filters.duration in y.prices)) return false;
   if (filters.jetski && !y.jetski) return false;
   if (filters.jacuzzi && !y.jacuzzi) return false;
   if (filters.search) {
@@ -1830,8 +1839,20 @@ function matchesFilters(y) {
 
 function sortYachts(a, b) {
   const sort = filters.sort;
-  if (sort === 'price-asc') return minPrice(a)[1] - minPrice(b)[1];
-  if (sort === 'price-desc') return minPrice(b)[1] - minPrice(a)[1];
+  const priceA = minPrice(a)[1];
+  const priceB = minPrice(b)[1];
+  if (sort === 'price-asc') {
+    if (priceA == null && priceB == null) return 0;
+    if (priceA == null) return 1;
+    if (priceB == null) return -1;
+    return priceA - priceB;
+  }
+  if (sort === 'price-desc') {
+    if (priceA == null && priceB == null) return 0;
+    if (priceA == null) return 1;
+    if (priceB == null) return -1;
+    return priceB - priceA;
+  }
   if (sort === 'size-asc') return a.size - b.size;
   if (sort === 'size-desc') return b.size - a.size;
   // Featured / default: when a group size is set, prefer smallest adequate boat then price
@@ -1840,7 +1861,10 @@ function sortYachts(a, b) {
     if (cap) return cap;
     const size = a.size - b.size;
     if (size) return size;
-    return minPrice(a)[1] - minPrice(b)[1];
+    if (priceA == null && priceB == null) return 0;
+    if (priceA == null) return 1;
+    if (priceB == null) return -1;
+    return priceA - priceB;
   }
   return (b.photo ? 1 : 0) - (a.photo ? 1 : 0);
 }
@@ -1998,6 +2022,7 @@ function galleryStep(d){ gallerySet(GAL_INDEX+d); }
 function cardHTML(y){
   const [dur,price] = minPrice(y);
   const fav = favorites.has(y.id);
+  const priceDisplay = price != null ? `$${price.toLocaleString()}<span> / ${DUR_LABELS[dur]}</span>` : 'Price on request';
   return `<a class="card" href="#vessel/${y.id}" style="text-decoration:none">
     <div class="art">
       ${artHTML(y)}
@@ -2015,7 +2040,7 @@ function cardHTML(y){
         ${y.jacuzzi?'<span class="tag">Jacuzzi</span>':''}
         ${y.jetski?'<span class="tag">Jet Ski</span>':''}
       </div>
-      <div class="pricerow"><div class="price">$${price.toLocaleString()}<span> / ${DUR_LABELS[dur]}</span></div></div>
+      <div class="pricerow"><div class="price">${priceDisplay}</div></div>
     </div>
   </a>`;
 }
@@ -2340,10 +2365,23 @@ function renderVesselPage(id) {
     return;
   }
   document.title = `${y.name} - Latitude 25`;
-  const prices = Object.entries(y.prices).sort((a, b) => a[1] - b[1]);
-  const [cheapDur, cheapPrice] = prices[0];
+  const prices = Object.entries(y.prices || {}).sort((a, b) => a[1] - b[1]);
+  const hasPrices = prices.length > 0;
+  const [cheapDur, cheapPrice] = hasPrices ? prices[0] : [null, null];
   const isSaved = favorites.has(y.id);
   const photos = y.photos && y.photos.length ? y.photos : [y.photo];
+  
+  const priceCardContent = hasPrices ? `
+          <div class="price-card-price">$${cheapPrice.toLocaleString()}</div>
+          <div class="price-card-unit">Listed weekend rate / ${DUR_LABELS[cheapDur]}</div>
+          <div class="price-card-options">
+            ${prices.map(([d, p]) => `<div class="price-option ${d === cheapDur ? 'active' : ''}" onclick="selectDuration(this,'${d}')"><strong>${d.replace('h', 'h')}</strong>$${p.toLocaleString()}</div>`).join('')}
+          </div>
+          <p class="price-card-note">Final pricing may vary by date, fuel, gratuity and extras. Your concierge confirms before you commit.</p>` : `
+          <div class="price-card-price">Price on request</div>
+          <div class="price-card-unit">Custom event pricing</div>
+          <p class="price-card-note">This vessel is available for private events with custom pricing. Contact our concierge for a tailored quote.</p>`;
+  
   el.innerHTML = `<div class="wrap vessel-page">
     <nav class="vessel-breadcrumb">
       <a href="#fleet">THE FLEET</a> <span>/</span> <a href="#fleet" onclick="setLengthFilter('${y.area}')">${esc(y.area.toUpperCase())}</a>
@@ -2382,12 +2420,7 @@ function renderVesselPage(id) {
       <aside class="vessel-sidebar">
         <div class="price-card">
           <div class="price-card-header">PLAN YOUR CHARTER</div>
-          <div class="price-card-price">$${cheapPrice.toLocaleString()}</div>
-          <div class="price-card-unit">Listed weekend rate / ${DUR_LABELS[cheapDur]}</div>
-          <div class="price-card-options">
-            ${prices.map(([d, p]) => `<div class="price-option ${d === cheapDur ? 'active' : ''}" onclick="selectDuration(this,'${d}')"><strong>${d.replace('h', 'h')}</strong>$${p.toLocaleString()}</div>`).join('')}
-          </div>
-          <p class="price-card-note">Final pricing may vary by date, fuel, gratuity and extras. Your concierge confirms before you commit.</p>
+          ${priceCardContent}
           <a href="#booking/${y.id}" class="btn btn-primary price-card-cta" style="width:100%;justify-content:center">Request this yacht <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           <p class="price-card-disclaimer">No payment now. This is an inquiry, not a confirmed reservation.</p>
           <div class="price-card-trust">
@@ -2458,8 +2491,9 @@ function renderBookingPage(yachtId) {
 }
 
 function renderBookingStep1(y) {
-  const prices = y ? Object.entries(y.prices).sort((a, b) => a[1] - b[1]) : [];
-  const [cheapDur, cheapPrice] = y ? prices[0] : ['4h', 0];
+  const prices = y ? Object.entries(y.prices || {}).sort((a, b) => a[1] - b[1]) : [];
+  const hasPrices = prices.length > 0;
+  const [cheapDur, cheapPrice] = hasPrices ? prices[0] : [null, null];
   return `<div class="wrap booking-page">
     <div class="booking-header">
       <div class="eyebrow">REQUEST A CHARTER</div>
@@ -2516,7 +2550,7 @@ function renderBookingStep1(y) {
         </div>
         <div class="form-group">
           <label for="bookGuests">Number of guests</label>
-          <input type="number" class="form-input" id="bookGuests" name="guests" min="1" max="100" placeholder="Enter your party size" value="${currentBookingData.guests || ''}">
+          <input type="number" class="form-input" id="bookGuests" name="guests" min="1" max="600" placeholder="Enter your party size" value="${currentBookingData.guests || ''}">
           <p class="form-hint">Your concierge confirms exact passenger capacity with the operator.</p>
         </div>
         <div class="form-group">
@@ -2532,8 +2566,8 @@ function renderBookingStep1(y) {
           <div class="booking-yacht-card-body">
             <h3>${y.size}' ${esc(y.name.replace(/^\d+['"]\s*/, ''))}</h3>
             <div class="booking-yacht-card-meta">${esc(y.area)} &#183; ${esc(y.category)} &#183; ${y.year || ''}</div>
-            <div class="booking-yacht-card-price">$${cheapPrice.toLocaleString()} <span>/ ${DUR_LABELS[cheapDur]}</span></div>
-            <p class="booking-yacht-card-note">Listed weekend estimate. Date, fuel, gratuity and extras may affect final pricing.</p>
+            <div class="booking-yacht-card-price">${hasPrices ? `$${cheapPrice.toLocaleString()} <span>/ ${DUR_LABELS[cheapDur]}</span>` : 'Price on request'}</div>
+            <p class="booking-yacht-card-note">${hasPrices ? 'Listed weekend estimate. Date, fuel, gratuity and extras may affect final pricing.' : 'Custom event pricing. Your concierge will provide a tailored quote.'}</p>
           </div>
         </div>
         <div class="booking-trust">
@@ -2546,8 +2580,9 @@ function renderBookingStep1(y) {
 }
 
 function renderBookingStep2(y) {
-  const prices = y ? Object.entries(y.prices).sort((a, b) => a[1] - b[1]) : [];
-  const [cheapDur, cheapPrice] = y ? prices[0] : ['4h', 0];
+  const prices = y ? Object.entries(y.prices || {}).sort((a, b) => a[1] - b[1]) : [];
+  const hasPrices = prices.length > 0;
+  const [cheapDur, cheapPrice] = hasPrices ? prices[0] : [null, null];
   const dateText = currentBookingData.dateFlexible ? 'Flexible' : (currentBookingData.date || 'Not specified');
   const timeText = currentBookingData.timeFlexible ? 'Flexible' : (currentBookingData.time || 'Not specified');
   return `<div class="wrap booking-page">
@@ -2598,8 +2633,8 @@ function renderBookingStep2(y) {
           <div class="booking-yacht-card-body">
             <h3>${y.size}' ${esc(y.name.replace(/^\d+['"]\s*/, ''))}</h3>
             <div class="booking-yacht-card-meta">${esc(y.area)} &#183; ${esc(y.category)} &#183; ${y.year || ''}</div>
-            <div class="booking-yacht-card-price">$${cheapPrice.toLocaleString()} <span>/ ${DUR_LABELS[cheapDur]}</span></div>
-            <p class="booking-yacht-card-note">Listed weekend estimate. Date, fuel, gratuity and extras may affect final pricing.</p>
+            <div class="booking-yacht-card-price">${hasPrices ? `$${cheapPrice.toLocaleString()} <span>/ ${DUR_LABELS[cheapDur]}</span>` : 'Price on request'}</div>
+            <p class="booking-yacht-card-note">${hasPrices ? 'Listed weekend estimate. Date, fuel, gratuity and extras may affect final pricing.' : 'Custom event pricing. Your concierge will provide a tailored quote.'}</p>
           </div>
         </div>
         <div class="booking-trust">
@@ -2899,13 +2934,14 @@ function renderFeaturedStrip() {
   }
   container.innerHTML = featured.map(y => {
     const [dur, price] = minPrice(y);
+    const priceDisplay = price != null ? `$${price.toLocaleString()} <span>/ ${DUR_LABELS[dur]}</span>` : 'Price on request';
     return `<a href="#vessel/${y.id}" class="featured-card">
       <div class="featured-card-img"><img src="${y.photo}" alt="${esc(y.name)}" loading="lazy"></div>
       <div class="featured-card-body">
         <h3>${y.size}' ${esc(y.name.replace(/^\d+['"]\s*/, ''))}</h3>
         <div class="featured-card-meta">${esc(y.area)} &#183; ${y.year || ''}</div>
         <div class="featured-card-footer">
-          <div class="featured-card-price">$${price.toLocaleString()} <span>/ ${DUR_LABELS[dur]}</span></div>
+          <div class="featured-card-price">${priceDisplay}</div>
           <span class="featured-card-link">View <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
         </div>
       </div>
@@ -2932,8 +2968,12 @@ function matchPlanYachts() {
   return ALL.filter(y => {
     if (!matchesCapacity(y, guestsMin)) return false;
     if (planState.length) {
-      const [min, max] = planState.length.split('-').map(Number);
-      if (y.size < min || y.size > max) return false;
+      if (planState.length === '71plus') {
+        if (y.size < 71) return false;
+      } else {
+        const [min, max] = planState.length.split('-').map(Number);
+        if (y.size < min || y.size > max) return false;
+      }
     }
     return true;
   });
@@ -2953,7 +2993,11 @@ function updatePlanPriceBadge() {
     return;
   }
   badge.title = '';
-  const prices = matches.map(y => minPrice(y)[1]).filter(n => n > 0);
+  const prices = matches.map(y => minPrice(y)[1]).filter(n => n != null && n > 0);
+  if (!prices.length) {
+    badge.textContent = 'Price on request';
+    return;
+  }
   const min = Math.min(...prices);
   const max = Math.max(...prices);
   badge.textContent = `$${min.toLocaleString()} – $${max.toLocaleString()}`;
@@ -3083,7 +3127,7 @@ function initScrollReveal() {
 // Initialize on data load
 const originalFetch = fetch;
 fetch('data.json').then(r => r.json()).then(data => {
-  ALL = data.filter(y => y.prices && Object.keys(y.prices).length);
+  ALL = data;
   applyFleetCount(ALL.length);
   buildAreaOptions();
   renderHomeFeatured();
