@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { fleetSummary, loadFleet, searchYachts } from '../lib/fleet.ts';
+import { fleetSummary, loadFleet, searchYachts, formatYacht } from '../lib/fleet.ts';
 
 describe('fleet', () => {
-  it('loads the slim catalog', () => {
+  it('loads the slim catalog (excludes price-on-request yachts)', () => {
     const fleet = loadFleet();
+    // The slim catalog in chat-api/data/fleet.json excludes yachts without prices
+    // The 2 event yachts (Price on request) are in data.json but not in the slim catalog
     assert.equal(fleet.length, 273);
     assert.ok(fleet.every((y) => y.prices && Object.keys(y.prices).length));
   });
@@ -38,7 +40,15 @@ describe('fleet', () => {
 
   it('summarizes the fleet without inventing counts', () => {
     const summary = fleetSummary();
+    // Slim catalog has 273 yachts (excluding 2 price-on-request event yachts)
     assert.match(summary, /273 listed vessels/);
     assert.match(summary, /21–124 ft/);
+    assert.match(summary, /71 ft\+/);
+  });
+
+  it('searchYachts returns only yachts with prices', () => {
+    const found = searchYachts({ minSize: 100, limit: 8 });
+    // All returned yachts should have prices
+    assert.ok(found.every((y) => y.prices && Object.keys(y.prices).length > 0));
   });
 });
