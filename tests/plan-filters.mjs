@@ -37,7 +37,7 @@ const GROUPS = [
   { value: '13-25', min: 13, label: '13–25 guests' },
   { value: '25plus', min: 25, label: '25+ guests' },
 ];
-const LENGTHS = ['21-40', '41-70', '71-124'];
+const LENGTHS = ['21-40', '41-70', '71plus'];
 
 function assert(cond, msg) {
   if (!cond) throw new Error(msg);
@@ -122,7 +122,12 @@ await run('every group x boat-size combination respects capacity AND length', as
       await desktop.locator('#heroPanelCta').click();
       await desktop.waitForTimeout(250);
       const s = await fleetState(desktop);
-      const lengthOk = await desktop.evaluate(([min, max]) => FILTERED.every((y) => y.size >= min && y.size <= max), len.split('-').map(Number));
+      let lengthOk;
+      if (len === '71plus') {
+        lengthOk = await desktop.evaluate(() => FILTERED.every((y) => y.size >= 71));
+      } else {
+        lengthOk = await desktop.evaluate(([min, max]) => FILTERED.every((y) => y.size >= min && y.size <= max), len.split('-').map(Number));
+      }
       assert(s.undersized === 0, `${g.value} x ${len}: undersized boats present`);
       assert(lengthOk, `${g.value} x ${len}: length filter broken`);
       matrix.push({ group: g.value, length: len, count: s.count, minCap: s.minCap });
@@ -223,6 +228,57 @@ await run('after screenshots (desktop)', async () => {
   await desktop.locator('#heroPanelCta').click();
   await desktop.waitForTimeout(400);
   await desktop.locator('#page-fleet .fleet-layout').screenshot({ path: join(SHOT_DIR, 'after-fleet-25plus-desktop.png') });
+});
+
+await run('71 ft+ filter includes 222-foot event yacht', async () => {
+  await gotoHome(desktop);
+  await selectPlan(desktop, { length: '71plus' });
+  await desktop.locator('#heroPanelCta').click();
+  await desktop.waitForTimeout(300);
+  const has222 = await desktop.evaluate(() => FILTERED.some((y) => y.size === 222));
+  assert(has222, '222-foot event yacht should appear in 71 ft+ filter');
+  const has120 = await desktop.evaluate(() => FILTERED.some((y) => y.size === 120 && y.name.includes('Event')));
+  assert(has120, '120-foot event yacht should appear in 71 ft+ filter');
+});
+
+await run('25+ guests filter includes high-capacity event yachts', async () => {
+  await gotoHome(desktop);
+  await selectPlan(desktop, { group: '25plus' });
+  await desktop.locator('#heroPanelCta').click();
+  await desktop.waitForTimeout(300);
+  const has350cap = await desktop.evaluate(() => FILTERED.some((y) => y.capacity >= 350));
+  assert(has350cap, '350+ capacity event yacht should appear in 25+ filter');
+  const has600cap = await desktop.evaluate(() => FILTERED.some((y) => y.capacity >= 600));
+  assert(has600cap, '600 capacity event yacht should appear in 25+ filter');
+});
+
+await run('event yachts show Price on request in fleet cards', async () => {
+  await desktop.goto(`${BASE}/index.html#fleet?length=71plus`, { waitUntil: 'networkidle' });
+  await desktop.waitForFunction(() => typeof FILTERED !== 'undefined');
+  await desktop.waitForTimeout(300);
+  // Set sort to size-desc to see the largest yachts (event yachts) first
+  await desktop.locator('#fleetSort').selectOption('size-desc');
+  await desktop.waitForTimeout(300);
+  const cardText = await desktop.evaluate(() => {
+    const cards = document.querySelectorAll('.yacht-card');
+    for (const card of cards) {
+      const name = card.querySelector('h3')?.textContent || '';
+      if (name.includes('Event Yacht')) {
+        return card.querySelector('.yacht-card-price')?.textContent || '';
+      }
+    }
+    return '';
+  });
+  assert(cardText.includes('Price on request'), `event yacht card should show "Price on request", got: ${cardText}`);
+});
+
+await run('event yacht detail page shows Price on request', async () => {
+  // Navigate to the 120' Event Yacht detail page
+  const eventYachtId = await desktop.evaluate(() => ALL.find(y => y.name === "120' Event Yacht")?.id);
+  await desktop.goto(`${BASE}/index.html#vessel/${eventYachtId}`, { waitUntil: 'networkidle' });
+  await desktop.waitForTimeout(400);
+  const priceText = await desktop.locator('.price-card-price').innerText();
+  assert(priceText.includes('Price on request'), `detail page should show "Price on request", got: ${priceText}`);
 });
 
 await browser.close();

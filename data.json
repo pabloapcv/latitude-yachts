@@ -9084,5 +9084,57 @@
     "capacity": 40,
     "photo": null,
     "photos": []
+  },
+  {
+    "id": "63233ad0fc",
+    "tier_group": "classic",
+    "name": "120' Event Yacht",
+    "brand": "Event Yacht",
+    "size": 120,
+    "year": null,
+    "location": "Hollywood / Fort Lauderdale",
+    "area": "Fort Lauderdale / Broward",
+    "jacuzzi": false,
+    "jetski": false,
+    "prices": {},
+    "category": "Superyacht",
+    "group_label": "Up to 350 guests*",
+    "capacity": 350,
+    "photo": "photos/63233ad0fc-1.jpg",
+    "photos": [
+      "photos/63233ad0fc-1.jpg",
+      "photos/63233ad0fc-2.jpg",
+      "photos/63233ad0fc-3.jpg",
+      "photos/63233ad0fc-4.jpg",
+      "photos/63233ad0fc-5.jpg",
+      "photos/63233ad0fc-6.jpg",
+      "photos/63233ad0fc-7.jpg",
+      "photos/63233ad0fc-8.jpg"
+    ]
+  },
+  {
+    "id": "5b16bc9597",
+    "tier_group": "classic",
+    "name": "222' Event Yacht",
+    "brand": "Event Yacht",
+    "size": 222,
+    "year": null,
+    "location": "Miami Bayfront Park / Port of Palm Beach",
+    "area": "Greater Miami Area",
+    "jacuzzi": false,
+    "jetski": false,
+    "prices": {},
+    "category": "Superyacht",
+    "group_label": "Up to 600 guests*",
+    "capacity": 600,
+    "photo": "photos/5b16bc9597-1.jpg",
+    "photos": [
+      "photos/5b16bc9597-1.jpg",
+      "photos/5b16bc9597-2.jpg",
+      "photos/5b16bc9597-3.jpg",
+      "photos/5b16bc9597-4.jpg",
+      "photos/5b16bc9597-5.jpg",
+      "photos/5b16bc9597-6.jpg"
+    ]
   }
 ]
