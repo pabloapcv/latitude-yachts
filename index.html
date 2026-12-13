@@ -227,6 +227,11 @@ nav.desktop a:hover,nav.desktop a.active{color:var(--ink)}
 .yacht-card-price span{font-size:13px;font-weight:400;color:var(--ink-muted)}
 .yacht-card-link{font-size:13px;color:var(--teal);font-weight:500;display:flex;align-items:center;gap:4px}
 
+.yacht-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;background:linear-gradient(160deg,#DCEEEB 0%,#BFD8D4 100%);color:var(--teal-dark);text-align:center;padding:16px}
+.yacht-placeholder svg{width:48px;height:48px;opacity:.5;margin-bottom:8px}
+.yacht-placeholder span{font-size:13px;font-weight:500;opacity:.8}
+.yacht-placeholder a{font-size:12px;color:var(--teal);text-decoration:underline;margin-top:4px}
+
 .trust-section{background:var(--surface-alt)}
 .trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
 @media(max-width:768px){.trust-grid{grid-template-columns:1fr;gap:40px}}
@@ -489,6 +494,7 @@ footer{border-top:1px solid var(--border-soft);padding:40px 0}
 @media(max-width:900px){.booking-aside{position:static;order:-1}}
 .booking-yacht-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius-m);overflow:hidden}
 .booking-yacht-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.booking-yacht-card .yacht-placeholder{aspect-ratio:4/3}
 .booking-yacht-card-body{padding:16px}
 .booking-yacht-card h3{font-size:20px;margin-bottom:4px}
 .booking-yacht-card-meta{font-size:13px;color:var(--ink-muted);margin-bottom:12px}
@@ -571,6 +577,9 @@ footer{border-top:1px solid var(--border-soft);padding:40px 0}
 .saved-item,.request-item{display:flex;gap:12px;padding:12px;background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius-s);margin-bottom:12px}
 .saved-item-thumb{width:64px;height:52px;border-radius:6px;overflow:hidden;flex-shrink:0}
 .saved-item-thumb img{width:100%;height:100%;object-fit:cover}
+.saved-item-thumb .yacht-placeholder{padding:4px;font-size:0}
+.saved-item-thumb .yacht-placeholder svg{width:24px;height:24px;margin:0}
+.saved-item-thumb .yacht-placeholder span,.saved-item-thumb .yacht-placeholder a{display:none}
 .saved-item-info{flex:1;min-width:0}
 .saved-item-info h4{font-size:14px;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .saved-item-info p{font-size:12px;color:var(--ink-muted);margin:0}
@@ -720,6 +729,7 @@ footer{border-top:1px solid var(--border-soft);padding:40px 0}
 .featured-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
 .featured-card-img{position:relative;aspect-ratio:16/10;overflow:hidden}
 .featured-card-img img{width:100%;height:100%;object-fit:cover}
+.featured-card-img .yacht-placeholder{position:absolute;inset:0}
 .featured-card-body{padding:16px}
 .featured-card h3{font-size:18px;margin-bottom:4px}
 .featured-card-meta{font-size:13px;color:var(--ink-muted);margin-bottom:12px}
@@ -1710,6 +1720,29 @@ let currentBookingData = {};
 let galleryPhotos = [];
 let galleryIndex = 0;
 
+// Placeholder for yachts without photos
+const PLACEHOLDER_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 17h16M4 17c2-4 4-6 8-6s6 2 8 6"/><circle cx="12" cy="7" r="2.5"/></svg>`;
+function placeholderHTML(showLink = false) {
+  const linkHTML = showLink ? `<a href="#contact" onclick="event.stopPropagation()">Ask your concierge</a>` : '';
+  return `<div class="yacht-placeholder">${PLACEHOLDER_SVG}<span>Pictures on request</span>${linkHTML}</div>`;
+}
+function sceneSVG(y, big) {
+  return placeholderHTML(big);
+}
+function handleImgError(img) {
+  if (img.dataset.errorHandled) return;
+  img.dataset.errorHandled = 'true';
+  img.style.display = 'none';
+  const placeholder = document.createElement('div');
+  placeholder.className = 'yacht-placeholder';
+  placeholder.innerHTML = `${PLACEHOLDER_SVG}<span>Pictures on request</span>`;
+  img.parentNode.insertBefore(placeholder, img);
+}
+function yachtImgHTML(src, alt, extraAttrs = '') {
+  if (!src) return placeholderHTML();
+  return `<img src="${src}" alt="${esc(alt)}" loading="lazy" onerror="handleImgError(this)" ${extraAttrs}>`;
+}
+
 const GROUP_BOUNDS = { '2-6': 2, '7-12': 7, '13-25': 13, '25plus': 25 };
 const GROUP_LABELS = { '2-6': '2–6 guests', '7-12': '7–12 guests', '13-25': '13–25 guests', '25plus': '25+ guests' };
 const LENGTH_LABELS = { '21-40': '21–40 ft', '41-70': '41–70 ft', '71plus': '71 ft+' };
@@ -1770,9 +1803,12 @@ function renderHomeFeatured() {
 function yachtCardHTML(y) {
   const [dur, price] = minPrice(y);
   const isSaved = favorites.has(y.id);
+  const imgContent = y.photo 
+    ? `<img src="${y.photo}" alt="${esc(y.name)}" loading="lazy" onerror="handleImgError(this)">`
+    : placeholderHTML();
   return `<div class="yacht-card">
     <a href="#vessel/${y.id}" class="yacht-card-image">
-      <img src="${y.photo}" alt="${esc(y.name)}" loading="lazy">
+      ${imgContent}
       <button class="yacht-card-save ${isSaved ? 'active' : ''}" onclick="event.preventDefault();event.stopPropagation();toggleSave('${y.id}')" aria-label="${isSaved ? 'Remove from saved' : 'Save yacht'}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
       </button>
@@ -1914,7 +1950,7 @@ function clearActiveFilter(key) {
 }
 
 function artHTML(y, big){
-  if (y.photo) return `<img src="${y.photo}" alt="${esc(y.name)}" loading="lazy">`;
+  if (y.photo) return `<img src="${y.photo}" alt="${esc(y.name)}" loading="lazy" onerror="handleImgError(this)">`;
   return sceneSVG(y, big);
 }
 let GAL_PHOTOS = [];
@@ -1928,7 +1964,7 @@ function galleryHTML(y){
   if (photos.length === 1) {
     return `<div class="photo-gallery">
       <div class="photo-gallery-hero" onclick="openLightbox(0)">
-        <img src="${photos[0]}" alt="${esc(y.name)}" loading="lazy">
+        <img src="${photos[0]}" alt="${esc(y.name)}" loading="lazy" onerror="handleImgError(this)">
         <div class="photo-overlay"></div>
         <span class="photo-expand">${expandIcon} View photo</span>
       </div>
@@ -1937,35 +1973,45 @@ function galleryHTML(y){
   const thumbs = photos.slice(1);
   return `<div class="photo-gallery">
     <div class="photo-gallery-hero" onclick="openLightbox(0)">
-      <img src="${photos[0]}" alt="${esc(y.name)}" loading="lazy">
+      <img src="${photos[0]}" alt="${esc(y.name)}" loading="lazy" onerror="handleImgError(this)">
       <div class="photo-overlay"></div>
       <span class="photo-expand">${expandIcon} View all ${photos.length} photos</span>
       <span class="photo-count-badge">${cameraIcon} ${photos.length}</span>
     </div>
     <div class="photo-gallery-grid">
-      ${thumbs.map((p,i)=>`<div class="photo-gallery-thumb" onclick="openLightbox(${i+1})"><img src="${p}" alt="${esc(y.name)} photo ${i+2}" loading="lazy"></div>`).join('')}
+      ${thumbs.map((p,i)=>`<div class="photo-gallery-thumb" onclick="openLightbox(${i+1})"><img src="${p}" alt="${esc(y.name)} photo ${i+2}" loading="lazy" onerror="handleImgError(this)"></div>`).join('')}
     </div>
   </div>`;
 }
 
 function vesselGalleryHTML(photos, name){
-  if (!photos || !photos.length) return '';
+  if (!photos || !photos.length) return `<div class="vessel-photo-gallery">
+    <div class="vessel-mosaic vessel-mosaic-single">
+      <div class="vessel-mosaic-main" style="cursor:default">
+        <div class="yacht-placeholder" style="position:absolute;inset:0">
+          ${PLACEHOLDER_SVG}
+          <span>Pictures on request</span>
+          <a href="#contact" onclick="event.stopPropagation()">Ask your concierge</a>
+        </div>
+      </div>
+    </div>
+  </div>`;
   GAL_PHOTOS = photos; GAL_INDEX = 0;
   const n = photos.length;
   const expandIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>`;
   const cameraIcon = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
   const mosaicClass = n === 1 ? 'vessel-mosaic vessel-mosaic-single' : n === 2 ? 'vessel-mosaic vessel-mosaic-two' : 'vessel-mosaic';
-  const sideHTML = photos.slice(1, 3).map((p,i)=>`<div class="vessel-mosaic-side" onclick="openLightbox(${i+1})"><img src="${p}" alt="${esc(name)} photo ${i+2}" loading="lazy"></div>`).join('');
+  const sideHTML = photos.slice(1, 3).map((p,i)=>`<div class="vessel-mosaic-side" onclick="openLightbox(${i+1})"><img src="${p}" alt="${esc(name)} photo ${i+2}" loading="lazy" onerror="handleImgError(this)"></div>`).join('');
   const mosaicHTML = `<div class="${mosaicClass}">
       <div class="vessel-mosaic-main" onclick="openLightbox(0)">
-        <img src="${photos[0]}" alt="${esc(name)}">
+        <img src="${photos[0]}" alt="${esc(name)}" onerror="handleImgError(this)">
         <div class="photo-overlay"></div>
         <span class="photo-expand">${expandIcon} View all ${n} photos</span>
         ${n > 1 ? `<span class="photo-count-badge">${cameraIcon} ${n}</span>` : ''}
       </div>
       ${sideHTML}
     </div>`;
-  const thumbsHTML = photos.map((p,i)=>`<button type="button" class="photo-gallery-thumb" onclick="openLightbox(${i})" aria-label="View photo ${i+1} of ${n}"><img src="${p}" alt="" loading="lazy"></button>`).join('');
+  const thumbsHTML = photos.map((p,i)=>`<button type="button" class="photo-gallery-thumb" onclick="openLightbox(${i})" aria-label="View photo ${i+1} of ${n}"><img src="${p}" alt="" loading="lazy" onerror="handleImgError(this)"></button>`).join('');
   return `<div class="vessel-photo-gallery">
     ${mosaicHTML}
     <div class="vessel-thumbs-head">
@@ -2225,7 +2271,7 @@ function renderSavedPanel() {
     return;
   }
   body.innerHTML = saved.map(y => `<div class="saved-item">
-    <a href="#vessel/${y.id}" class="saved-item-thumb" onclick="closePanel('saved')"><img src="${y.photo}" alt="${esc(y.name)}" loading="lazy"></a>
+    <a href="#vessel/${y.id}" class="saved-item-thumb" onclick="closePanel('saved')">${y.photo ? `<img src="${y.photo}" alt="${esc(y.name)}" loading="lazy" onerror="handleImgError(this)">` : placeholderHTML()}</a>
     <a href="#vessel/${y.id}" class="saved-item-info" onclick="closePanel('saved')">
       <h4>${esc(y.name)}</h4>
       <p>${y.size}' &#183; ${esc(y.area)}</p>
@@ -2369,7 +2415,8 @@ function renderVesselPage(id) {
   const hasPrices = prices.length > 0;
   const [cheapDur, cheapPrice] = hasPrices ? prices[0] : [null, null];
   const isSaved = favorites.has(y.id);
-  const photos = y.photos && y.photos.length ? y.photos : [y.photo];
+  const photos = (y.photos && y.photos.length ? y.photos : (y.photo ? [y.photo] : [])).filter(Boolean);
+  const hasPhotos = photos.length > 0;
   
   const priceCardContent = hasPrices ? `
           <div class="price-card-price">$${cheapPrice.toLocaleString()}</div>
@@ -2562,7 +2609,7 @@ function renderBookingStep1(y) {
       </form>
       ${y ? `<aside class="booking-aside">
         <div class="booking-yacht-card">
-          <img src="${y.photo}" alt="${esc(y.name)}">
+          ${y.photo ? `<img src="${y.photo}" alt="${esc(y.name)}" onerror="handleImgError(this)">` : placeholderHTML()}
           <div class="booking-yacht-card-body">
             <h3>${y.size}' ${esc(y.name.replace(/^\d+['"]\s*/, ''))}</h3>
             <div class="booking-yacht-card-meta">${esc(y.area)} &#183; ${esc(y.category)} &#183; ${y.year || ''}</div>
@@ -2629,7 +2676,7 @@ function renderBookingStep2(y) {
       </form>
       ${y ? `<aside class="booking-aside">
         <div class="booking-yacht-card">
-          <img src="${y.photo}" alt="${esc(y.name)}">
+          ${y.photo ? `<img src="${y.photo}" alt="${esc(y.name)}" onerror="handleImgError(this)">` : placeholderHTML()}
           <div class="booking-yacht-card-body">
             <h3>${y.size}' ${esc(y.name.replace(/^\d+['"]\s*/, ''))}</h3>
             <div class="booking-yacht-card-meta">${esc(y.area)} &#183; ${esc(y.category)} &#183; ${y.year || ''}</div>
@@ -2936,7 +2983,7 @@ function renderFeaturedStrip() {
     const [dur, price] = minPrice(y);
     const priceDisplay = price != null ? `$${price.toLocaleString()} <span>/ ${DUR_LABELS[dur]}</span>` : 'Price on request';
     return `<a href="#vessel/${y.id}" class="featured-card">
-      <div class="featured-card-img"><img src="${y.photo}" alt="${esc(y.name)}" loading="lazy"></div>
+      <div class="featured-card-img">${y.photo ? `<img src="${y.photo}" alt="${esc(y.name)}" loading="lazy" onerror="handleImgError(this)">` : placeholderHTML()}</div>
       <div class="featured-card-body">
         <h3>${y.size}' ${esc(y.name.replace(/^\d+['"]\s*/, ''))}</h3>
         <div class="featured-card-meta">${esc(y.area)} &#183; ${y.year || ''}</div>

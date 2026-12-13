@@ -269,6 +269,7 @@ article ul.ticks li b{color:var(--ink)}
 .site-footer .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-faint);padding-top:16px;border-top:1px solid var(--border-soft);max-width:none;margin:0;padding-left:0;padding-right:0}
 .site-footer .footer-inner a{color:var(--ink-muted)}.site-footer .footer-inner a:hover{color:var(--teal)}
 
+.yacht-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;background:linear-gradient(160deg,#DCEEEB 0%,#BFD8D4 100%);color:var(--teal-dark);text-align:center;padding:16px}.yacht-placeholder svg{width:48px;height:48px;opacity:.5;margin-bottom:8px}.yacht-placeholder span{font-size:13px;font-weight:500;opacity:.8}
 </style>
 </head>
 <body>
@@ -392,5 +393,6 @@ article ul.ticks li b{color:var(--ink)}
   </div>
 </footer>
 
+<script>function handleImgError(img){if(img.dataset.errorHandled)return;img.dataset.errorHandled="true";img.style.display="none";var p=document.createElement("div");p.className="yacht-placeholder";p.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 17h16M4 17c2-4 4-6 8-6s6 2 8 6"/><circle cx="12" cy="7" r="2.5"/></svg><span>Pictures on request</span>';img.parentNode.insertBefore(p,img)}document.querySelectorAll(".gallery img,.v-hero img,.photo-grid img,.hub-grid img,.ycard img").forEach(function(img){img.onerror=function(){handleImgError(this)}});</script>
 </body>
 </html>
