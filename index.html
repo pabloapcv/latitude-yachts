@@ -954,9 +954,8 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
               <div class="plan-section-label">Group size</div>
               <div class="plan-chips" id="groupChips">
                 <button type="button" class="plan-chip active" data-plan="group" data-value="2-6" onclick="togglePlanChip(this)">2&#8211;6 guests</button>
-                <button type="button" class="plan-chip" data-plan="group" data-value="7-12" onclick="togglePlanChip(this)">7&#8211;12 guests</button>
-                <button type="button" class="plan-chip" data-plan="group" data-value="13-25" onclick="togglePlanChip(this)">13&#8211;25 guests</button>
-                <button type="button" class="plan-chip" data-plan="group" data-value="25plus" onclick="togglePlanChip(this)">25+ guests</button>
+                <button type="button" class="plan-chip" data-plan="group" data-value="7-13" onclick="togglePlanChip(this)">7&#8211;13 guests</button>
+                <button type="button" class="plan-chip" data-plan="group" data-value="14plus" onclick="togglePlanChip(this)">14+ guests (Events)</button>
               </div>
             </div>
             <div class="plan-section">
@@ -1245,9 +1244,8 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
         <div class="filter-pills" id="filterGuests">
           <button class="filter-pill active" data-group="all" onclick="setGuestGroup('all')">Any size</button>
           <button class="filter-pill" data-group="2-6" onclick="setGuestGroup('2-6')">2&#8211;6 guests</button>
-          <button class="filter-pill" data-group="7-12" onclick="setGuestGroup('7-12')">7&#8211;12 guests</button>
-          <button class="filter-pill" data-group="13-25" onclick="setGuestGroup('13-25')">13&#8211;25 guests</button>
-          <button class="filter-pill" data-group="25plus" onclick="setGuestGroup('25plus')">25+ guests</button>
+          <button class="filter-pill" data-group="7-13" onclick="setGuestGroup('7-13')">7&#8211;13 guests</button>
+          <button class="filter-pill" data-group="14plus" onclick="setGuestGroup('14plus')">14+ guests (Events)</button>
         </div>
       </div>
       <div class="filter-section">
@@ -1710,8 +1708,8 @@ let currentBookingData = {};
 let galleryPhotos = [];
 let galleryIndex = 0;
 
-const GROUP_BOUNDS = { '2-6': 2, '7-12': 7, '13-25': 13, '25plus': 25 };
-const GROUP_LABELS = { '2-6': '2–6 guests', '7-12': '7–12 guests', '13-25': '13–25 guests', '25plus': '25+ guests' };
+const GROUP_BOUNDS = { '2-6': 2, '7-13': 7, '14plus': 14 };
+const GROUP_LABELS = { '2-6': '2–6 guests', '7-13': '7–13 guests', '14plus': '14+ guests (Events)' };
 const LENGTH_LABELS = { '21-40': '21–40 ft', '41-70': '41–70 ft', '71plus': '71 ft+' };
 
 const filters = {
@@ -1811,13 +1809,15 @@ function renderFleet() {
   paintFleet();
 }
 
-function matchesCapacity(y, guestsMin) {
+function matchesCapacity(y, guestsMin, requireCommercial) {
   if (guestsMin == null) return true;
+  if (requireCommercial && !y.commercial) return false;
   return y.capacity != null && Number(y.capacity) >= guestsMin;
 }
 
 function matchesFilters(y) {
-  if (!matchesCapacity(y, filters.guestsMin)) return false;
+  const requireCommercial = filters.group === '14plus';
+  if (!matchesCapacity(y, filters.guestsMin, requireCommercial)) return false;
   if (filters.area !== 'all' && y.area !== filters.area) return false;
   if (filters.length !== 'all') {
     if (filters.length === '71plus') {
@@ -2965,8 +2965,9 @@ function planGuestsMin() {
 
 function matchPlanYachts() {
   const guestsMin = planGuestsMin();
+  const requireCommercial = planState.group === '14plus';
   return ALL.filter(y => {
-    if (!matchesCapacity(y, guestsMin)) return false;
+    if (!matchesCapacity(y, guestsMin, requireCommercial)) return false;
     if (planState.length) {
       if (planState.length === '71plus') {
         if (y.size < 71) return false;
