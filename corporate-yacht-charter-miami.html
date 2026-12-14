@@ -454,5 +454,6 @@ article ul.ticks li b{color:var(--ink)}
   </div>
 </footer>
 
+<script>function handleImgError(img){if(img.dataset.errorHandled)return;img.dataset.errorHandled="true";img.style.display="none";var p=document.createElement("div");p.className="yacht-placeholder";p.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 17h16M4 17c2-4 4-6 8-6s6 2 8 6"/><circle cx="12" cy="7" r="2.5"/></svg><span>Pictures on request</span>';img.parentNode.insertBefore(p,img)}document.querySelectorAll(".gallery img,.v-hero img,.photo-grid img,.hub-grid img,.ycard img").forEach(function(img){img.onerror=function(){handleImgError(this)}});</script>
 </body>
 </html>
