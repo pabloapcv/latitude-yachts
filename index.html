@@ -396,6 +396,7 @@ footer{border-top:1px solid var(--border-soft);padding:40px 0}
 
 .fleet-loadmore{display:flex;justify-content:center;padding:24px 0}
 .fleet-disclaimer{text-align:center;font-size:12px;color:var(--ink-faint);margin-top:24px}
+.fleet-multiboat-note{background:var(--teal-tint);color:var(--teal);padding:14px 18px;border-radius:var(--radius-s);margin-bottom:20px;font-size:14px;line-height:1.5}
 
 .mobile-filter-btn{display:none;width:100%;margin-bottom:16px}
 @media(max-width:900px){.mobile-filter-btn{display:flex;justify-content:center}}
@@ -713,6 +714,7 @@ footer{border-top:1px solid var(--border-soft);padding:40px 0}
 .plan-chip.active{border-color:var(--teal);background:var(--teal-tint);color:var(--teal)}
 .plan-section{margin-bottom:20px}
 .plan-section-label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+.plan-multiboat-note{font-size:12px;color:var(--teal);background:var(--teal-tint);padding:10px 12px;border-radius:var(--radius-s);margin:12px 0 0;line-height:1.5}
 .hero-panel-cta{width:100%;justify-content:center}
 .fleet-active-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
 .fleet-active-filters:empty{display:none}
@@ -965,8 +967,9 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
               <div class="plan-chips" id="groupChips">
                 <button type="button" class="plan-chip active" data-plan="group" data-value="2-6" onclick="togglePlanChip(this)">2&#8211;6 guests</button>
                 <button type="button" class="plan-chip" data-plan="group" data-value="7-13" onclick="togglePlanChip(this)">7&#8211;13 guests</button>
-                <button type="button" class="plan-chip" data-plan="group" data-value="14plus" onclick="togglePlanChip(this)">14+ guests (Events)</button>
+                <button type="button" class="plan-chip" data-plan="group" data-value="14plus" onclick="togglePlanChip(this)">14+ guests</button>
               </div>
+              <p class="plan-multiboat-note" id="planMultiboatNote" style="display:none">Groups over 13: we pair two or more yachts together, or use an event yacht. Your concierge coordinates it all.</p>
             </div>
             <div class="plan-section">
               <div class="plan-section-label">Boat size</div>
@@ -1255,7 +1258,7 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
           <button class="filter-pill active" data-group="all" onclick="setGuestGroup('all')">Any size</button>
           <button class="filter-pill" data-group="2-6" onclick="setGuestGroup('2-6')">2&#8211;6 guests</button>
           <button class="filter-pill" data-group="7-13" onclick="setGuestGroup('7-13')">7&#8211;13 guests</button>
-          <button class="filter-pill" data-group="14plus" onclick="setGuestGroup('14plus')">14+ guests (Events)</button>
+          <button class="filter-pill" data-group="14plus" onclick="setGuestGroup('14plus')">14+ guests</button>
         </div>
       </div>
       <div class="filter-section">
@@ -1311,6 +1314,9 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
         Filters
       </button>
       <div id="fleetActiveFilters" class="fleet-active-filters" aria-live="polite"></div>
+      <div id="fleetMultiboatNote" class="fleet-multiboat-note" style="display:none">
+        <strong>Groups over 13?</strong> We pair two or more yachts together, or use an event yacht. Your concierge coordinates it all.
+      </div>
       <div id="fleetGrid" class="yacht-grid"></div>
       <div class="fleet-callout">
         <h4>A clearer quote, before you commit.</h4>
@@ -1323,7 +1329,7 @@ html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
       <div class="fleet-loadmore" id="fleetLoadmore">
         <button class="btn btn-secondary" onclick="loadMore()">Show more vessels</button>
       </div>
-      <p class="fleet-disclaimer">Exact passenger capacity is confirmed before booking. Listed guest counts are editorial estimates, not USCG certificates.</p>
+      <p class="fleet-disclaimer">Exact passenger capacity is confirmed before booking. Listed guest counts are editorial estimates, not USCG certificates. For groups over 13, we coordinate multi-boat charters or event yacht options.</p>
     </div>
   </div>
 </div>
@@ -1742,7 +1748,7 @@ function yachtImgHTML(src, alt, extraAttrs = '') {
 }
 
 const GROUP_BOUNDS = { '2-6': 2, '7-13': 7, '14plus': 14 };
-const GROUP_LABELS = { '2-6': '2–6 guests', '7-13': '7–13 guests', '14plus': '14+ guests (Events)' };
+const GROUP_LABELS = { '2-6': '2–6 guests', '7-13': '7–13 guests', '14plus': '14+ guests' };
 const LENGTH_LABELS = { '21-40': '21–40 ft', '41-70': '41–70 ft', '71plus': '71 ft+' };
 
 const filters = {
@@ -1845,15 +1851,28 @@ function renderFleet() {
   paintFleet();
 }
 
-function matchesCapacity(y, guestsMin, requireCommercial) {
+function matchesCapacity(y, guestsMin) {
   if (guestsMin == null) return true;
-  if (requireCommercial && !y.commercial) return false;
   return y.capacity != null && Number(y.capacity) >= guestsMin;
 }
 
 function matchesFilters(y) {
-  const requireCommercial = filters.group === '14plus';
-  if (!matchesCapacity(y, filters.guestsMin, requireCommercial)) return false;
+  const isLargeGroup = filters.group === '14plus';
+  
+  if (isLargeGroup) {
+    // For 14+ guests: show event yachts (always) OR any yacht that matches other filters (for multi-boat)
+    // Event yachts bypass size filter; private yachts must match size filter
+    if (y.commercial) {
+      // Commercial yachts always show for large groups (bypass size filter)
+      if (filters.area !== 'all' && y.area !== filters.area) return false;
+      return true;
+    }
+    // Non-commercial yachts: show if they match size/area (for pairing)
+    // No capacity check needed since any boat can be part of a multi-boat charter
+  } else {
+    // Normal filtering: check capacity
+    if (!matchesCapacity(y, filters.guestsMin)) return false;
+  }
   if (filters.area !== 'all' && y.area !== filters.area) return false;
   if (filters.length !== 'all') {
     if (filters.length === '71plus') {
@@ -1908,6 +1927,11 @@ function sortYachts(a, b) {
 function paintFleet() {
   const grid = document.getElementById('fleetGrid');
   paintActiveFilters();
+  // Show/hide multi-boat note for 14+ guests
+  const multiboatNote = document.getElementById('fleetMultiboatNote');
+  if (multiboatNote) {
+    multiboatNote.style.display = filters.group === '14plus' ? 'block' : 'none';
+  }
   const slice = FILTERED.slice(0, VISIBLE);
   if (slice.length === 0) {
     grid.innerHTML = '<div class="fleet-empty"><h3>No vessels match these filters</h3><p>Try adjusting your search criteria or ask your concierge for recommendations.</p><button class="btn btn-secondary" onclick="resetFilters()">Clear filters</button></div>';
@@ -3012,9 +3036,16 @@ function planGuestsMin() {
 
 function matchPlanYachts() {
   const guestsMin = planGuestsMin();
-  const requireCommercial = planState.group === '14plus';
+  const isLargeGroup = planState.group === '14plus';
   return ALL.filter(y => {
-    if (!matchesCapacity(y, guestsMin, requireCommercial)) return false;
+    if (isLargeGroup) {
+      // For 14+ guests: event yachts always show, private yachts show if matching size (for multi-boat)
+      if (y.commercial) return true; // Event yachts always match for large groups
+      // Private yachts: check size filter only (for pairing)
+    } else {
+      // Normal: check capacity
+      if (!matchesCapacity(y, guestsMin)) return false;
+    }
     if (planState.length) {
       if (planState.length === '71plus') {
         if (y.size < 71) return false;
@@ -3032,6 +3063,7 @@ function updatePlanPriceBadge() {
   if (!badge) return;
   if (!ALL.length) return;
   const matches = matchPlanYachts();
+  const isLargeGroup = planState.group === '14plus';
   badge.classList.toggle('is-empty', matches.length === 0);
   badge.onclick = null;
   if (!matches.length) {
@@ -3048,7 +3080,8 @@ function updatePlanPriceBadge() {
   }
   const min = Math.min(...prices);
   const max = Math.max(...prices);
-  badge.textContent = `$${min.toLocaleString()} – $${max.toLocaleString()}`;
+  const suffix = isLargeGroup ? ' per boat' : '';
+  badge.textContent = `$${min.toLocaleString()} – $${max.toLocaleString()}${suffix}`;
 }
 
 function syncPlanCta() {
@@ -3091,6 +3124,11 @@ function syncPlanChipUI() {
   document.querySelectorAll('#occasionChips .plan-chip').forEach(c => {
     c.classList.toggle('active', planState.occasion === c.dataset.value);
   });
+  // Show/hide multi-boat note for 14+ guests
+  const multiboatNote = document.getElementById('planMultiboatNote');
+  if (multiboatNote) {
+    multiboatNote.style.display = planState.group === '14plus' ? 'block' : 'none';
+  }
 }
 
 function togglePlanChip(btn) {
