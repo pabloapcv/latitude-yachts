@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://latitude25.us/blog/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -350,4 +350,10 @@
     <priority>0.7</priority>
   </url>
   <!-- vessels:end -->
+  <url>
+    <loc>https://latitude25.us/blog/miami-boat-show-2027-yacht-charter.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
