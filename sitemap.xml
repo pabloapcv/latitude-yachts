@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://latitude25.us/blog/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1931,6 +1931,12 @@
   <url>
     <loc>https://latitude25.us/blog/f1-miami-grand-prix-2027-yacht-charter.html</loc>
     <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://latitude25.us/blog/miami-yacht-charter-routes-itineraries-4-6-8-hours.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
